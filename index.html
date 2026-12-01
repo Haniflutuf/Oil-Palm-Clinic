@@ -130,19 +130,71 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
   dialog[open]{animation:rise .18s ease-out}
   @keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 }
+
+/* v0.2: Nursery / Field switch */
+svg.palm[hidden]{display:none}
+.switch{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:999px;padding:4px;background:var(--surface);gap:4px;margin-top:20px}
+.switch button{font:inherit;font-family:var(--display);font-weight:700;font-size:1rem;padding:.55rem 1.25rem;border-radius:999px;border:0;background:none;color:var(--ink);cursor:pointer}
+.switch button:hover{background:color-mix(in srgb,var(--frond) 10%,transparent)}
+.switch button[aria-pressed="true"]{background:var(--frond);color:var(--bg)}
+.sec-intro{color:var(--muted);margin:.6rem 0 0;font-size:.95rem;max-width:44em}
+.bag-label{font-family:var(--display);font-size:11px;fill:var(--muted);pointer-events:none}
+
+/* v0.2: search */
+.suggest{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 18px;align-items:baseline}
+.suggest span{font-family:var(--display);font-size:.85rem;color:var(--muted);margin-right:2px}
+.suggest button{font:inherit;font-family:var(--display);font-size:.85rem;padding:.2rem .65rem;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--ink);cursor:pointer}
+.suggest button:hover{border-color:var(--frond);border-style:solid}
+mark{background:color-mix(in srgb,var(--fruit) 32%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.fallback{font-family:var(--display);font-size:.9rem;color:var(--oil);margin:0 0 8px}
+
+/* v0.2: result rows with thumbnails */
+.row{grid-template-columns:56px 1fr auto;gap:2px 14px}
+.row .thumb{grid-row:1/4;grid-column:1;width:56px;height:56px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden;align-self:start;margin-top:2px}
+.row .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.row .thumb.has{border-color:transparent}
+.row .thumb svg{width:26px;height:26px;opacity:.55}
+.row .name{grid-column:2}
+.row .agent{grid-column:2}
+.row .sym{grid-column:2/-1}
+.row .kind{grid-row:1/3;grid-column:3}
+@media (max-width:480px){.row{grid-template-columns:48px 1fr auto}.row .thumb{width:48px;height:48px}}
+
+/* v0.2: photos */
+.gallery:empty{display:none}
+.gallery img{cursor:zoom-in}
+.ph-small{margin:16px 0 4px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted);font-family:var(--display);font-size:.88rem}
+.ph-small code{font-size:.82rem;word-break:break-all}
+dialog#lightbox{width:min(1100px,calc(100% - 24px));background:#0c120d;color:#e6ede3}
+dialog#lightbox img{display:block;width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:18px 18px 0 0;background:#000}
+dialog#lightbox p{margin:0;padding:12px 64px 16px 18px;font-size:.92rem}
+dialog#lightbox .close{top:auto;bottom:10px;right:12px;background:#17221a;color:#e6ede3;border-color:#2e3d31}
+
+/* v0.2: keep side margins on phones */
+header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
 </style>
 </head>
 <body>
 <header class="site wrap">
   <h1>Oil Palm Clinic</h1>
   <p>A field guide to diseases, pests and nutrient disorders of oil palm in West Africa, from the nursery to the mature plantation.</p>
-  <p class="draft">Draft version 0.1, November 2026. The content is under expert review.</p>
+  <p class="draft">Draft version 0.2, December 2026. The content is under expert review.</p>
+  <div>
+    <div class="switch" role="group" aria-label="Show problems for" id="switch">
+      <button type="button" data-section="all" aria-pressed="true">All palms</button>
+      <button type="button" data-section="nursery" aria-pressed="false">Nursery</button>
+      <button type="button" data-section="field" aria-pressed="false">Field</button>
+    </div>
+    <p class="sec-intro" id="sec-intro"></p>
+  </div>
 </header>
 
 <main class="wrap clinic">
   <section class="palm-panel" aria-labelledby="palm-h">
     <h2 id="palm-h">Where is the problem?</h2>
-    <p class="hint">Tap the part of the palm that looks wrong.</p>
+    <p class="hint" id="palm-hint">Tap the part of the palm that looks wrong.</p>
+
+    <!-- Field palm -->
     <svg class="palm" id="palm" viewBox="0 0 300 370" role="group" aria-label="Oil palm diagram. Choose a plant part.">
       <defs>
         <pattern id="bases" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -150,7 +202,6 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
           <rect width="7" height="7" fill="color-mix(in srgb,var(--trunk) 75%,#000)"/>
         </pattern>
       </defs>
-      <!-- Fronds -->
       <g class="part" data-part="frond" tabindex="0" role="button" aria-label="Fronds and leaflets">
         <path class="hit" d="M5 15 H295 V175 H5 Z"/>
         <g class="shape" fill="none" stroke-linecap="round">
@@ -166,17 +217,14 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
           </g>
         </g>
       </g>
-      <!-- Spear -->
       <g class="part" data-part="spear" tabindex="0" role="button" aria-label="Spear and growing point">
         <path class="hit" d="M136 8 H164 V136 H136 Z"/>
         <path class="shape" d="M150 132 C 144 90 146 40 150 12 C 154 40 156 90 150 132 Z" fill="var(--frond-2)" stroke="var(--frond)" stroke-width="2"/>
       </g>
-      <!-- Stem -->
       <g class="part" data-part="stem" tabindex="0" role="button" aria-label="Stem and trunk">
         <path class="hit" d="M118 178 H182 V318 H118 Z"/>
         <path class="shape" d="M134 150 L166 150 L174 318 L126 318 Z" fill="url(#bases)"/>
       </g>
-      <!-- Bunches -->
       <g class="part" data-part="bunch" tabindex="0" role="button" aria-label="Fruit bunches">
         <path class="hit" d="M98 136 H202 V182 H98 Z"/>
         <g class="shape" fill="var(--fruit)" stroke="color-mix(in srgb,var(--fruit) 60%,#000)" stroke-width="1">
@@ -184,7 +232,6 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
           <circle cx="184" cy="158" r="6"/><circle cx="174" cy="152" r="6"/><circle cx="175" cy="164" r="6"/><circle cx="186" cy="169" r="5"/><circle cx="166" cy="160" r="5"/>
         </g>
       </g>
-      <!-- Roots -->
       <g class="part" data-part="root" tabindex="0" role="button" aria-label="Roots">
         <path class="hit" d="M80 318 H220 V366 H80 Z"/>
         <line x1="40" y1="318" x2="260" y2="318" stroke="var(--line)" stroke-width="2"/>
@@ -199,6 +246,40 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
       <text class="part-label" x="184" y="268">Stem</text>
       <text class="part-label" x="222" y="350">Roots</text>
     </svg>
+
+    <!-- Nursery seedling in a polybag -->
+    <svg class="palm" id="seedling" viewBox="0 0 300 370" role="group" aria-label="Oil palm seedling diagram. Choose a plant part." hidden>
+      <path d="M84 236 L216 236 L206 352 L94 352 Z" fill="#2B2F2C" opacity=".88"/>
+      <ellipse cx="150" cy="236" rx="66" ry="8" fill="var(--trunk)"/>
+      <text class="bag-label" x="222" y="344">Polybag</text>
+      <g class="part" data-part="root" tabindex="0" role="button" aria-label="Roots">
+        <path class="hit" d="M84 240 H216 V352 H84 Z"/>
+        <g class="shape" fill="none" stroke="#C9A27A" stroke-width="3" stroke-linecap="round">
+          <path d="M146 240 Q 128 270 106 300"/><path d="M150 240 Q 142 290 132 336"/><path d="M152 240 L154 340"/>
+          <path d="M155 240 Q 166 290 176 334"/><path d="M158 240 Q 178 268 196 296"/>
+          <path d="M124 280 l-10 6"/><path d="M182 284 l10 4"/><path d="M140 300 l-10 4"/>
+        </g>
+      </g>
+      <g class="part" data-part="frond" tabindex="0" role="button" aria-label="Leaves">
+        <path class="hit" d="M14 40 H286 V232 H14 Z"/>
+        <g class="shape" fill="var(--frond-2)" stroke="var(--frond)" stroke-width="2" stroke-linejoin="round">
+          <path d="M148 230 C 120 196 70 182 26 196 C 72 202 118 212 148 230 Z"/>
+          <path d="M152 230 C 180 196 230 182 274 196 C 228 202 182 212 152 230 Z"/>
+          <path d="M148 228 C 126 170 92 120 52 100 C 82 138 118 186 148 228 Z"/>
+          <path d="M152 228 C 174 170 208 120 248 100 C 218 138 182 186 152 228 Z"/>
+          <path d="M149 228 C 136 160 118 110 98 62 C 112 116 132 170 149 228 Z"/>
+          <path d="M151 228 C 164 160 182 110 202 62 C 188 116 168 170 151 228 Z"/>
+        </g>
+      </g>
+      <g class="part" data-part="spear" tabindex="0" role="button" aria-label="Spear and growing point">
+        <path class="hit" d="M138 30 H162 V230 H138 Z"/>
+        <path class="shape" d="M150 230 C 144 170 145 100 150 36 C 155 100 156 170 150 230 Z" fill="var(--frond-2)" stroke="var(--frond)" stroke-width="2"/>
+        <ellipse class="shape" cx="150" cy="230" rx="11" ry="7" fill="var(--trunk)"/>
+      </g>
+      <text class="part-label" x="236" y="90">Leaves</text>
+      <text class="part-label" x="160" y="40">Spear</text>
+      <text class="part-label" x="222" y="292">Roots</text>
+    </svg>
   </section>
 
   <section class="finder" aria-labelledby="find-h">
@@ -206,12 +287,13 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
     <h2 id="find-h">Browse all problems</h2>
     <label class="hint" for="q">Search by symptom, name or pathogen, for example “yellowing”, “white mycelium” or “weevil”.</label>
     <input class="search" id="q" type="search" placeholder="Describe what you see" autocomplete="off">
+    <div class="suggest" id="suggest"></div>
 
     <div class="group">
       <p class="group-name" id="g-part">Plant part</p>
       <ul class="chips" aria-labelledby="g-part" data-filter="part"></ul>
     </div>
-    <div class="group">
+    <div class="group" id="stage-group">
       <p class="group-name" id="g-stage">Growth stage</p>
       <ul class="chips" aria-labelledby="g-stage" data-filter="stage"></ul>
     </div>
@@ -221,6 +303,7 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
     </div>
 
     <p class="count" aria-live="polite"><span id="count"></span><button class="linkish" id="clear" type="button" hidden>Clear filters</button></p>
+    <p class="fallback" id="fallback" hidden>No entry matches every word, so these are the closest matches.</p>
     <ol class="results" id="results"></ol>
   </section>
 </main>
@@ -236,6 +319,12 @@ footer.site p{margin:0 0 .4rem;max-width:70ch}
   <div class="d-body" id="d-body"></div>
 </dialog>
 
+<dialog id="lightbox" aria-label="Photo">
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <button class="close" id="lb-close" type="button" aria-label="Close photo">×</button>
+</dialog>
+
 <footer class="site wrap">
   <p>Oil Palm Clinic is an educational field reference, not a substitute for laboratory diagnosis. Confirm with your local extension service or a plant health clinic before treating.</p>
   <p>Use only pesticides registered for oil palm in your country, at label rates, with protective equipment. In Ghana, the Environmental Protection Authority keeps the Register of Pesticides; ask the EPA or MoFA’s Plant Protection and Regulatory Services Directorate which products are currently approved.</p>
@@ -247,13 +336,132 @@ const PARTS = {spear:"Spear", frond:"Fronds", bunch:"Bunches", stem:"Stem", root
 const STAGES = {nursery:"Nursery", immature:"Immature (0–3 yrs)", mature:"Mature"};
 const TYPES = {disease:"Disease", pest:"Pest", disorder:"Disorder"};
 const STATUS = {checked:"Checked against sources", partial:"Partly checked against sources", none:"Not yet checked against sources"};
+const SECTIONS = {
+  all:{label:"", stages:["nursery","immature","mature"], intro:"Choose Nursery or Field to see only the problems for that stage."},
+  nursery:{label:"nursery", stages:["nursery"], intro:"Seedlings in the pre-nursery and main nursery, from germinated seed to about 12 months, before they are planted in the field."},
+  field:{label:"field", stages:["immature","mature"], intro:"Palms after field planting: young palms (0–3 years) and mature, bearing palms."}
+};
+const EDIT = new URLSearchParams(location.search).has("edit");
 
-const state = {part:null, stage:null, type:null, q:""};
+const state = {section:"all", part:null, stage:null, type:null, q:""};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inSection = e => e.stage.some(s => SECTIONS[state.section].stages.includes(s));
+const partLabel = p => state.section === "nursery" && p === "frond" ? "Leaves" : PARTS[p];
 
+/* ---------- Search ---------- */
+// Words that mean roughly the same thing to someone describing a symptom.
+const SYN = [
+  ["yellow","yellowing","chlorosis","chlorotic","pale"],
+  ["spot","spots","lesion","fleck","freckle","blotch","speck"],
+  ["rot","rotten","rotting","decay","soft"],
+  ["fungus","fungal","fungi","mycelium","mould","mold","cottony"],
+  ["mushroom","bracket","fruiting"],
+  ["grub","larva","larvae","worm","maggot","caterpillar"],
+  ["hole","bore","tunnel","gallery"],
+  ["dry","dried","wilt","wither","scorch"],
+  ["leaf","leaves","leaflet","frond"],
+  ["seedling","nursery","polybag","bag"],
+  ["trunk","stem","bole"],
+  ["fruit","bunch","fruitlet"],
+  ["rat","rodent","mouse","squirrel"],
+  ["die","dead","death","kill"],
+  ["stunt","stunted","small","short","dwarf"],
+  ["bent","bend","broken","fracture","break","collapse"],
+  ["chewed","eaten","gnawed","scraped"]
+];
+function stem(w){
+  w = w.toLowerCase();
+  if (w.length > 5 && w.endsWith("ing")) return w.slice(0,-3);
+  if (w.length > 4 && w.endsWith("ed")) return w.slice(0,-2);
+  if (w.length > 4 && /(s|x|z|ch|sh)es$/.test(w)) return w.slice(0,-2);
+  if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) return w.slice(0,-1);
+  return w;
+}
+const words = t => String(t).toLowerCase().match(/[a-zÀ-ɏ0-9]+/g) || [];
+const tokMatch = (t, q) => t.startsWith(q) || (t.length >= 3 && q.startsWith(t) && q.length - t.length <= 2);
+const SYN_STEMS = SYN.map(g => g.map(stem));
+
+function variants(q){
+  const s = stem(q), direct = [s], syn = new Set();
+  SYN_STEMS.forEach(g => { if (g.some(m => tokMatch(m, s) || tokMatch(s, m))) g.forEach(m => syn.add(m)); });
+  syn.delete(s);
+  return {direct, syn:[...syn]};
+}
+function queryTokens(){ return words(state.q).filter(w => w.length >= 2).map(w => ({w, v:variants(w)})); }
+
+DATA.forEach(e => {
+  const m = e.manage || {};
+  e._idx = [
+    [5, e.name], [3, e.agent], [3, e.symptoms.join(" ")], [1, e.look.join(" ")],
+    [1, e.favour], [1, [m.cultural, m.biological, m.chemical].join(" ")], [1, e.note || ""]
+  ].map(([w, t]) => ({w, toks:words(t).map(stem)}));
+});
+
+function score(e, qt){
+  let total = 0, hit = 0;
+  qt.forEach(({v}) => {
+    let best = 0;
+    e._idx.forEach(f => {
+      if (f.toks.some(t => v.direct.some(q => tokMatch(t, q)))) best = Math.max(best, f.w);
+      else if (f.toks.some(t => v.syn.some(q => tokMatch(t, q)))) best = Math.max(best, f.w * .6);
+    });
+    if (best) { hit++; total += best; }
+  });
+  return {total, hit};
+}
+const wordHits = (w, qt) => { const s = stem(w); return qt.some(({v}) => [...v.direct, ...v.syn].some(q => tokMatch(s, q))); };
+function highlight(text, qt){
+  if (!qt.length) return esc(text);
+  return String(text).split(/([A-Za-zÀ-ɏ0-9]+)/).map((part, i) =>
+    i % 2 && part.length > 1 && wordHits(part, qt) ? `<mark>${esc(part)}</mark>` : esc(part)).join("");
+}
+function bestSymptom(e, qt){
+  if (!qt.length) return e.symptoms[0];
+  let best = e.symptoms[0], n = 0;
+  e.symptoms.forEach(s => { const k = words(s).filter(w => wordHits(w, qt)).length; if (k > n){ n = k; best = s; } });
+  return best;
+}
+
+const SUGGEST = ["yellowing","orange","spots","rot","holes","white fungus","wilting","stunted"];
+$("#suggest").innerHTML = `<span>Try:</span>` + SUGGEST.map(s => `<button type="button">${s}</button>`).join("");
+$("#suggest").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  $("#q").value = b.textContent; state.q = b.textContent; render();
+}));
+
+/* ---------- Photos ---------- */
+// Photos come from data.js (images:[...]) or, if none are listed, from img/<id>-1.jpg, img/<id>-2.jpg, img/<id>-3.jpg.
+const photoCandidates = e => (e.images && e.images.length) ? e.images : [1,2,3].map(n => ({src:`img/${e.id}-${n}.jpg`}));
+const imgCache = {};
+const loadImg = src => imgCache[src] || (imgCache[src] = new Promise(res => {
+  const i = new Image(); i.onload = () => res(src); i.onerror = () => res(null); i.src = src;
+}));
+const GLYPH = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C5 11 11 4 20 4c0 9-6 16-15 16Zm0 0 9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+function hydrateThumbs(root){
+  root.querySelectorAll(".thumb[data-id]").forEach(el => {
+    const e = byId(el.dataset.id); const first = photoCandidates(e)[0];
+    loadImg(first.src).then(src => { if (src && el.isConnected){ el.innerHTML = `<img src="${esc(src)}" alt="">`; el.classList.add("has"); } });
+  });
+}
+function openLightbox(src, cap){
+  $("#lb-img").src = src; $("#lb-img").alt = cap || ""; $("#lb-cap").textContent = cap || "";
+  $("#lightbox").showModal();
+}
+$("#lb-close").addEventListener("click", () => $("#lightbox").close());
+$("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox" || e.target.id === "lb-img") $("#lightbox").close(); });
+
+/* ---------- Filters ---------- */
 function buildChips(){
-  const sets = {part:PARTS, stage:STAGES, type:TYPES};
+  const pool = DATA.filter(inSection);
+  const sets = {
+    part: Object.fromEntries(Object.keys(PARTS).filter(p => pool.some(e => e.part.includes(p))).map(p => [p, partLabel(p)])),
+    stage: Object.fromEntries(SECTIONS[state.section].stages.map(s => [s, STAGES[s]])),
+    type: Object.fromEntries(Object.keys(TYPES).filter(t => pool.some(e => e.type === t)).map(t => [t, TYPES[t]]))
+  };
+  if (state.part && !(state.part in sets.part)) state.part = null;
+  if (state.stage && !(state.stage in sets.stage)) state.stage = null;
+  if (state.type && !(state.type in sets.type)) state.type = null;
+  $("#stage-group").hidden = Object.keys(sets.stage).length < 2;
   document.querySelectorAll(".chips").forEach(ul => {
     const key = ul.dataset.filter;
     ul.innerHTML = Object.entries(sets[key]).map(([v,l]) =>
@@ -267,28 +475,48 @@ function setFilter(key, value){
   render();
 }
 
-function matches(e){
+function passesFilters(e){
+  if (!inSection(e)) return false;
   if (state.part && !e.part.includes(state.part)) return false;
   if (state.stage && !e.stage.includes(state.stage)) return false;
   if (state.type && e.type !== state.type) return false;
-  if (state.q){
-    const hay = [e.name, e.agent, ...e.symptoms, ...e.look, e.favour].join(" ").toLowerCase();
-    return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
-  }
   return true;
 }
 
-function rowHTML(e){
+function rowHTML(e, qt = []){
   return `
     <li><button class="row" type="button" data-id="${e.id}">
-      <span class="name">${esc(e.name)}</span>
+      <span class="thumb k-${e.type}" data-id="${e.id}">${GLYPH}</span>
+      <span class="name">${highlight(e.name, qt)}</span>
       <span class="kind k-${e.type}"><b>${TYPES[e.type]}</b><br>${e.stage.map(s=>STAGES[s].split(" ")[0]).join(", ")}</span>
-      <span class="agent" ${e.sci?"":'style="font-style:normal"'}>${esc(e.agent)}</span>
-      <span class="sym">${esc(e.symptoms[0])}</span>
+      <span class="agent" ${e.sci?"":'style="font-style:normal"'}>${highlight(e.agent, qt)}</span>
+      <span class="sym">${highlight(bestSymptom(e, qt), qt)}</span>
     </button></li>`;
 }
 
-// Guided diagnosis: what the user sees, by plant part, and the entries it points to.
+/* ---------- Section switch ---------- */
+function setSection(s, initial){
+  state.section = SECTIONS[s] ? s : "all";
+  document.querySelectorAll("#switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.section === state.section));
+  const nursery = state.section === "nursery";
+  $("#palm").toggleAttribute("hidden", nursery);
+  $("#seedling").toggleAttribute("hidden", !nursery);
+  $("#palm-hint").textContent = nursery ? "Tap the part of the seedling that looks wrong." : "Tap the part of the palm that looks wrong.";
+  $("#sec-intro").textContent = SECTIONS[state.section].intro;
+  $("#find-h").textContent = state.section === "all" ? "Browse all problems" : `Browse ${SECTIONS[state.section].label} problems`;
+  if (!initial){
+    const u = new URL(location.href);
+    if (state.section === "all") u.searchParams.delete("s"); else u.searchParams.set("s", state.section);
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }
+  buildChips();
+  g.step = 0; g.stage = g.part = g.clue = null;
+  renderGuide(false);
+  render();
+}
+document.querySelectorAll("#switch button").forEach(b => b.addEventListener("click", () => setSection(b.dataset.section)));
+
+/* ---------- Guided diagnosis ---------- */
 const CLUES = [
  {part:"frond", text:"Orange or yellow-orange colour on the older fronds", ids:["potassium-deficiency","magnesium-deficiency"]},
  {part:"frond", text:"Whole fronds evenly pale yellow-green", ids:["nitrogen-deficiency","nursery-substrate-stress"]},
@@ -322,18 +550,22 @@ const fitsStage = c => c.ids.some(id => byId(id) && byId(id).stage.includes(g.st
 
 function renderGuide(focus){
   const el = $("#guide");
-  const trail = [g.stage && STAGES[g.stage], g.part && PARTS[g.part], g.clue !== null && CLUES[g.clue].text].filter(Boolean);
-  let html = `<h2>Not sure what it is?</h2><p class="hint">Answer three questions to narrow it down.</p>`;
+  const stages = SECTIONS[state.section].stages;
+  const auto = stages.length === 1;
+  if (auto && g.step === 0){ g.stage = stages[0]; g.step = 1; }
+  const total = auto ? 2 : 3;
+  const trail = [!auto && g.stage && STAGES[g.stage], g.part && partLabel(g.part), g.clue !== null && CLUES[g.clue].text].filter(Boolean);
+  let html = `<h2>Not sure what it is?</h2><p class="hint">Answer ${total === 2 ? "two" : "three"} questions to narrow it down.</p>`;
   if (trail.length) html += `<p class="g-trail">${trail.map(esc).join(" › ")}</p>`;
   let opts = [];
-  const ask = (n, q) => `<p class="g-step">Question ${n} of 3</p><p class="g-q" tabindex="-1">${q}</p>`;
+  const ask = (n, q) => `<p class="g-step">Question ${auto ? n - 1 : n} of ${total}</p><p class="g-q" tabindex="-1">${q}</p>`;
   if (g.step === 0){
     html += ask(1, "How old is the palm?");
-    opts = Object.entries(STAGES).map(([v,l]) => ({label:l, pick(){ g.stage = v; g.step = 1; }}));
+    opts = stages.map(v => ({label:STAGES[v], pick(){ g.stage = v; g.step = 1; }}));
   } else if (g.step === 1){
-    html += ask(2, "Which part looks wrong?");
+    html += ask(2, auto ? "Which part of the seedling looks wrong?" : "Which part looks wrong?");
     opts = Object.keys(PARTS).filter(p => CLUES.some(c => c.part === p && fitsStage(c)))
-      .map(p => ({label:PARTS[p], pick(){ g.part = p; g.step = 2; }}));
+      .map(p => ({label:partLabel(p), pick(){ g.part = p; g.step = 2; }}));
   } else if (g.step === 2){
     html += ask(3, "What do you see?");
     opts = CLUES.map((c,i) => ({c,i})).filter(({c}) => c.part === g.part && fitsStage(c))
@@ -341,14 +573,16 @@ function renderGuide(focus){
   } else {
     const hits = CLUES[g.clue].ids.map(byId).filter(e => e && e.stage.includes(g.stage));
     html += `<p class="g-q" tabindex="-1">${hits.length > 1 ? "Likely causes" : "Likely cause"}</p>
-      <ol class="results">${hits.map(rowHTML).join("")}</ol>
+      <ol class="results">${hits.map(e => rowHTML(e)).join("")}</ol>
       <p class="hint" style="margin-top:.8rem">Open each one and check its look-alikes. Confirm with your extension officer before treating.</p>`;
   }
   if (opts.length) html += `<ul class="g-opts">${opts.map((o,i) => `<li><button class="g-opt" type="button" data-i="${i}">${esc(o.label)}</button></li>`).join("")}</ul>`;
-  if (g.step > 0) html += `<div class="g-nav"><button class="linkish" type="button" id="g-back">Back</button><button class="linkish" type="button" id="g-restart">Start again</button></div>`;
+  const canBack = g.step > (auto ? 1 : 0);
+  if (g.step > (auto ? 1 : 0)) html += `<div class="g-nav">${canBack ? `<button class="linkish" type="button" id="g-back">Back</button>` : ""}<button class="linkish" type="button" id="g-restart">Start again</button></div>`;
   el.innerHTML = html;
   el.querySelectorAll(".g-opt").forEach(b => b.addEventListener("click", () => { opts[+b.dataset.i].pick(); renderGuide(true); }));
   el.querySelectorAll(".row").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.id, true)));
+  hydrateThumbs(el);
   const back = el.querySelector("#g-back");
   if (back) back.addEventListener("click", () => {
     if (g.step === 3) g.clue = null; else if (g.step === 2) g.part = null; else g.stage = null;
@@ -359,31 +593,49 @@ function renderGuide(focus){
   if (focus) el.querySelector(".g-q").focus();
 }
 
+/* ---------- Results ---------- */
 function render(){
   document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", state[b.dataset.key] === b.dataset.value));
-  const svg = $("#palm");
+  const svg = state.section === "nursery" ? $("#seedling") : $("#palm");
   svg.classList.toggle("dim", !!state.part);
-  svg.querySelectorAll(".part").forEach(g => {
-    const on = g.dataset.part === state.part;
-    g.classList.toggle("on", on);
-    g.setAttribute("aria-pressed", on);
+  document.querySelectorAll(".palm .part").forEach(p => {
+    const on = p.dataset.part === state.part;
+    p.classList.toggle("on", on);
+    p.setAttribute("aria-pressed", on);
   });
-  const list = DATA.filter(matches);
+  const pool = DATA.filter(passesFilters);
+  const qt = queryTokens();
+  let list = pool, fallback = false;
+  if (qt.length){
+    const scored = pool.map(e => ({e, ...score(e, qt)}));
+    const strict = scored.filter(x => x.hit === qt.length).sort((a,b) => b.total - a.total);
+    if (strict.length) list = strict.map(x => x.e);
+    else {
+      list = scored.filter(x => x.hit > 0).sort((a,b) => b.hit - a.hit || b.total - a.total).map(x => x.e);
+      fallback = list.length > 0;
+    }
+  }
+  const sectionTotal = DATA.filter(inSection).length;
   const active = state.part || state.stage || state.type || state.q;
   $("#clear").hidden = !active;
-  $("#count").textContent = `${list.length} of ${DATA.length} problems`;
+  $("#fallback").hidden = !fallback;
+  $("#count").textContent = `${list.length} of ${sectionTotal} ${SECTIONS[state.section].label ? SECTIONS[state.section].label + " " : ""}problems`;
   const ol = $("#results");
   if (!list.length){
     ol.innerHTML = `<li class="empty"><p>Nothing matches these filters.</p><p>Remove a filter or describe the symptom in fewer words.</p></li>`;
     return;
   }
-  ol.innerHTML = list.map(rowHTML).join("");
+  ol.innerHTML = list.map(e => rowHTML(e, qt)).join("");
   ol.querySelectorAll(".row").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.id, true)));
+  hydrateThumbs(ol);
 }
 
+/* ---------- Detail ---------- */
+let openId = null;
 function openDetail(id, push){
-  const e = DATA.find(d => d.id === id);
+  const e = byId(id);
   if (!e) return;
+  openId = id;
   $("#d-title").textContent = e.name;
   const ag = $("#d-agent"); ag.textContent = e.agent; ag.style.fontStyle = e.sci ? "italic" : "normal";
   $("#d-tags").textContent = `${TYPES[e.type]}; ${e.stage.map(s=>STAGES[s]).join(", ")}; affects ${e.part.map(p=>PARTS[p].toLowerCase()).join(", ")}`;
@@ -392,29 +644,32 @@ function openDetail(id, push){
   const m = e.manage || {};
   const mg = [["Cultural",m.cultural],["Biological",m.biological],["Chemical",m.chemical]].filter(x=>x[1])
     .map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-  const imgs = e.images || [];
-  const gallery = imgs.length
-    ? imgs.map((im, n) => `<figure data-ph="${esc(im.src)}"><img src="${esc(im.src)}" alt="${esc(im.alt || im.caption || e.name)}" loading="lazy"><figcaption>${esc(im.caption || "")}${im.credit ? ` Photo: ${esc(im.credit)}.` : ""}</figcaption></figure>`).join("")
-    : `<figure>${placeholder(`img/${e.id}-1.jpg`)}</figure>`;
   $("#d-body").innerHTML = `
-    <div class="gallery">${gallery}</div>
+    <div class="gallery" id="gallery"></div>
     <h3>Symptoms</h3><ul>${e.symptoms.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
     <h3>Easily confused with</h3><p>${e.look.map(esc).join(", ")}</p>
     <h3>Favoured by</h3><p>${esc(e.favour)}</p>
     <h3>Management</h3><dl>${mg}</dl>
     ${e.note ? `<p class="note">${esc(e.note)}</p>` : ""}
     ${e.sources && e.sources.length ? `<h3>Sources</h3><ul class="sources">${e.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>` : ""}`;
-  $("#d-body").querySelectorAll(".gallery img").forEach(img => img.addEventListener("error", () => {
-    const fig = img.closest("figure");
-    fig.innerHTML = placeholder(fig.dataset.ph);
-  }));
+  const cands = photoCandidates(e);
+  Promise.all(cands.map(c => loadImg(c.src))).then(ok => {
+    if (openId !== id) return;
+    const gal = $("#gallery");
+    const found = cands.filter((c, n) => ok[n]);
+    if (!found.length){
+      gal.outerHTML = `<p class="ph-small">No photo yet.${EDIT ? ` Upload one as <code>img/${esc(e.id)}-1.jpg</code>.` : ""}</p>`;
+      return;
+    }
+    gal.innerHTML = found.map(im => {
+      const cap = (im.caption || "") + (im.credit ? ` Photo: ${im.credit}.` : "");
+      return `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || im.caption || e.name)}" data-cap="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+    }).join("");
+    gal.querySelectorAll("img").forEach(img => img.addEventListener("click", () => openLightbox(img.src, img.dataset.cap)));
+  });
   const dlg = $("#detail");
   if (!dlg.open) dlg.showModal();
   if (push && location.hash !== "#" + id) location.hash = id;
-}
-
-function placeholder(path){
-  return `<div class="ph"><strong>No photo yet</strong><span>Add a photo at</span><code>${esc(path)}</code></div>`;
 }
 
 function closeDetail(){
@@ -423,6 +678,7 @@ function closeDetail(){
 }
 
 $("#detail").addEventListener("close", () => {
+  openId = null;
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 });
 $("#d-close").addEventListener("click", closeDetail);
@@ -430,23 +686,21 @@ $("#detail").addEventListener("click", e => { if (e.target.id === "detail") clos
 
 window.addEventListener("hashchange", () => {
   const id = location.hash.slice(1);
-  if (DATA.some(d => d.id === id)) openDetail(id, false); else closeDetail();
+  if (byId(id)) openDetail(id, false); else closeDetail();
 });
 
-document.querySelectorAll("#palm .part").forEach(g => {
-  g.addEventListener("click", () => setFilter("part", g.dataset.part));
-  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); setFilter("part", g.dataset.part); }});
+document.querySelectorAll(".palm .part").forEach(p => {
+  p.addEventListener("click", () => setFilter("part", p.dataset.part));
+  p.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); setFilter("part", p.dataset.part); }});
 });
 $("#q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
 $("#clear").addEventListener("click", () => {
   state.part = state.stage = state.type = null; state.q = ""; $("#q").value = ""; render();
 });
 
-buildChips();
-render();
-renderGuide(false);
+setSection(new URLSearchParams(location.search).get("s") || "all", true);
 const start = location.hash.slice(1);
-if (DATA.some(d => d.id === start)) openDetail(start, false);
+if (byId(start)) openDetail(start, false);
 </script>
 </body>
 </html>
