@@ -202,13 +202,100 @@ header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
 .offline{margin:.8rem 0 0;padding:.6rem .9rem;border-radius:10px;background:color-mix(in srgb,var(--oil) 12%,transparent);border:1.5px solid var(--oil);font-size:.95rem;max-width:44em}
 .ask-general{font-size:1rem;color:var(--ink)}
 .ask-general .act{margin:0 .2rem}
+
+/* v0.2: Nursery / Field switch */
+svg.palm[hidden]{display:none}
+.switch{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:999px;padding:4px;background:var(--surface);gap:4px;margin-top:20px}
+.switch button{font:inherit;font-family:var(--display);font-weight:700;font-size:1rem;padding:.55rem 1.25rem;border-radius:999px;border:0;background:none;color:var(--ink);cursor:pointer}
+.switch button:hover{background:color-mix(in srgb,var(--frond) 10%,transparent)}
+.switch button[aria-pressed="true"]{background:var(--frond);color:var(--bg)}
+.sec-intro{color:var(--muted);margin:.6rem 0 0;font-size:.95rem;max-width:44em}
+.bag-label{font-family:var(--display);font-size:11px;fill:var(--muted);pointer-events:none}
+
+/* v0.2: search */
+.suggest{display:flex;flex-wrap:wrap;gap:6px;margin:-8px 0 18px;align-items:baseline}
+.suggest span{font-family:var(--display);font-size:.85rem;color:var(--muted);margin-right:2px}
+.suggest button{font:inherit;font-family:var(--display);font-size:.85rem;padding:.2rem .65rem;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--ink);cursor:pointer}
+.suggest button:hover{border-color:var(--frond);border-style:solid}
+mark{background:color-mix(in srgb,var(--fruit) 32%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.fallback{font-family:var(--display);font-size:.9rem;color:var(--oil);margin:0 0 8px}
+
+/* v0.2: result rows with thumbnails */
+.row{grid-template-columns:56px 1fr auto;gap:2px 14px}
+.row .thumb{grid-row:1/4;grid-column:1;width:56px;height:56px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden;align-self:start;margin-top:2px}
+.row .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.row .thumb.has{border-color:transparent}
+.row .thumb svg{width:26px;height:26px;opacity:.55}
+.row .name{grid-column:2}
+.row .agent{grid-column:2}
+.row .sym{grid-column:2/-1}
+.row .kind{grid-row:1/3;grid-column:3}
+@media (max-width:480px){.row{grid-template-columns:48px 1fr auto}.row .thumb{width:48px;height:48px}}
+
+/* v0.2: photos */
+.gallery:empty{display:none}
+.gallery img{cursor:zoom-in}
+.ph-small{margin:16px 0 4px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted);font-family:var(--display);font-size:.88rem}
+.ph-small code{font-size:.82rem;word-break:break-all}
+dialog#lightbox{width:min(1100px,calc(100% - 24px));background:#0c120d;color:#e6ede3}
+dialog#lightbox img{display:block;width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:18px 18px 0 0;background:#000}
+dialog#lightbox p{margin:0;padding:12px 64px 16px 18px;font-size:.92rem}
+dialog#lightbox .close{top:auto;bottom:10px;right:12px;background:#17221a;color:#e6ede3;border-color:#2e3d31}
+
+/* v0.2: keep side margins on phones */
+header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
+.gallery figcaption a{color:inherit}
+.part-label{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+
+/* v0.3: actions, install, offline */
+.act{display:inline-block;font:inherit;font-family:var(--display);font-weight:700;font-size:.92rem;line-height:1.2;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.act[hidden]{display:none}
+.act:hover{border-color:var(--frond)}
+.act.wa{background:#1E7B45;border-color:#1E7B45;color:#fff}
+.act.wa:hover{background:#17663a}
+.d-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:.9rem}
+.top-actions{margin:.8rem 0 0}
+.top-actions:has(> [hidden]:only-child){display:none}
+.offline{margin:.8rem 0 0;padding:.6rem .9rem;border-radius:10px;background:color-mix(in srgb,var(--oil) 12%,transparent);border:1.5px solid var(--oil);font-size:.95rem;max-width:44em}
+.ask-general{font-size:1rem;color:var(--ink)}
+.ask-general .act{margin:0 .2rem}
+
+/* v0.4: drafts and printing */
+.d-status.s-draft{border-color:var(--oil);background:var(--oil);color:#fff}
+.draft-tag{font-style:normal;font-size:.75rem;font-weight:700;color:#fff;background:var(--oil);border-radius:999px;padding:.05rem .5rem;vertical-align:middle}
+.print-only{display:none}
+@media print{
+  :root:root:root{--bg:#fff;--surface:#fff;--ink:#111;--muted:#444;--frond:#2F6B3F;--frond-2:#7FA86A;--oil:#B4500E;--fruit:#E07A22;--trunk:#7A5A3A;--line:#bbb;color-scheme:light}
+  @page{margin:14mm}
+  body{background:#fff;font-size:11pt;line-height:1.45}
+  body > *:not(#detail){display:none !important}
+  dialog#detail{position:static;display:block;width:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:visible;background:#fff;color:#111;animation:none}
+  dialog#detail::backdrop{display:none}
+  .close,.d-actions{display:none !important}
+  .print-only{display:block}
+  .print-head{font-family:var(--display);font-weight:700;font-size:10pt;color:#2F6B3F;margin:0 0 4px;border-bottom:2px solid #2F6B3F;padding-bottom:4px}
+  .d-head{padding:6px 0 8px}
+  .d-head h2{font-size:22pt;margin-right:0}
+  .d-body{padding:0}
+  .d-body p,.d-body ul{max-width:none}
+  .gallery{flex-wrap:wrap;overflow:visible;gap:8px;margin:8px 0}
+  .gallery figure{flex:0 0 calc(33% - 6px)}
+  .gallery img{border-radius:4px}
+  .ph-small{display:none}
+  .d-body h3{margin:.7rem 0 .2rem;break-after:avoid}
+  li,figure,dd{break-inside:avoid}
+  .note{background:#fff;border-left-color:#B4500E}
+  a{color:inherit;text-decoration:none}
+  .print-foot{margin-top:12px;padding-top:6px;border-top:1px solid #999;font-size:8.5pt;color:#333}
+  .print-foot p{margin:0 0 3px}
+}
 </style>
 </head>
 <body>
 <header class="site wrap">
   <h1>Oil Palm Clinic</h1>
   <p>A field guide to diseases, pests and nutrient disorders of oil palm in West Africa, from the nursery to the mature plantation.</p>
-  <p class="draft">Draft version 0.3, December 2026. The content is under expert review.</p>
+  <p class="draft">Draft version 0.4, December 2026. The content is under expert review.</p>
   <div>
     <div class="switch" role="group" aria-label="Show problems for" id="switch">
       <button type="button" data-section="all" aria-pressed="true">All palms</button>
@@ -327,6 +414,7 @@ header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
 </main>
 
 <dialog id="detail" aria-labelledby="d-title">
+  <p class="print-only print-head">Oil Palm Clinic · Field factsheet</p>
   <div class="d-head">
     <h2 id="d-title"></h2>
     <p class="d-agent" id="d-agent"></p>
@@ -334,11 +422,16 @@ header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
     <p class="d-status" id="d-status"></p>
     <div class="d-actions">
       <button class="act" id="d-share" type="button">Share</button>
+      <button class="act" id="d-print" type="button">Print factsheet</button>
       <a class="act wa" id="d-ask" target="_blank" rel="noopener" hidden>Ask an expert on WhatsApp</a>
     </div>
     <button class="close" id="d-close" type="button" aria-label="Close">×</button>
   </div>
   <div class="d-body" id="d-body"></div>
+  <div class="print-only print-foot">
+    <p id="print-url"></p>
+    <p>Educational field reference, not a substitute for laboratory diagnosis. Confirm with your extension officer or a plant health clinic before treating. Use only pesticides registered for oil palm in your country, at label rates.</p>
+  </div>
 </dialog>
 
 <dialog id="lightbox" aria-label="Photo">
@@ -358,13 +451,17 @@ header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
 const PARTS = {spear:"Spear", frond:"Fronds", bunch:"Bunches", stem:"Stem", root:"Roots"};
 const STAGES = {nursery:"Nursery", immature:"Immature (0–3 yrs)", mature:"Mature"};
 const TYPES = {disease:"Disease", pest:"Pest", disorder:"Disorder"};
-const STATUS = {checked:"Checked against sources", partial:"Partly checked against sources", none:"Not yet checked against sources"};
+const STATUS = {checked:"Checked against sources", partial:"Partly checked against sources", none:"Not yet checked against sources", draft:"DRAFT: hidden from the public until reviewed"};
 const SECTIONS = {
   all:{label:"", stages:["nursery","immature","mature"], intro:"Choose Nursery or Field to see only the problems for that stage."},
   nursery:{label:"nursery", stages:["nursery"], intro:"Seedlings in the pre-nursery and main nursery, from germinated seed to about 12 months, before they are planted in the field."},
   field:{label:"field", stages:["immature","mature"], intro:"Palms after field planting: young palms (0–3 years) and mature, bearing palms."}
 };
 const EDIT = new URLSearchParams(location.search).has("edit");
+// Entries marked draft:true in data.js are hidden from the public and shown only with ?edit.
+for (let i = DATA.length - 1; i >= 0; i--){
+  if (DATA[i].draft){ if (EDIT) DATA[i].status = "draft"; else DATA.splice(i, 1); }
+}
 const CONTACT_INFO = typeof CONTACT !== "undefined" ? CONTACT : {};
 const WA_NUMBER = String(CONTACT_INFO.whatsapp || "").replace(/\D/g, "");
 const SITE_URL = location.origin + location.pathname;
@@ -519,7 +616,7 @@ function rowHTML(e, qt = []){
   return `
     <li><button class="row" type="button" data-id="${e.id}">
       <span class="thumb k-${e.type}" data-id="${e.id}">${GLYPH}</span>
-      <span class="name">${highlight(e.name, qt)}</span>
+      <span class="name">${e.status === "draft" ? '<em class="draft-tag">Draft</em> ' : ""}${highlight(e.name, qt)}</span>
       <span class="kind k-${e.type}"><b>${TYPES[e.type]}</b><br>${e.stage.map(s=>STAGES[s].split(" ")[0]).join(", ")}</span>
       <span class="agent" ${e.sci?"":'style="font-style:normal"'}>${highlight(e.agent, qt)}</span>
       <span class="sym">${highlight(bestSymptom(e, qt), qt)}</span>
@@ -574,7 +671,13 @@ const CLUES = [
  {part:"stem", text:"Leaf bases gnawed on young palms", ids:["rats"]},
  {part:"root", text:"Rotten roots on nursery seedlings", ids:["blast"]},
  {part:"root", text:"Few, brown roots; bag waterlogged or very dry", ids:["nursery-substrate-stress"]},
- {part:"root", text:"Rotten, discoloured roots on field palms", ids:["basal-stem-rot"]}
+ {part:"root", text:"Rotten, discoloured roots on field palms", ids:["basal-stem-rot"]},
+ {part:"frond", text:"Several fronds snap part-way along the rachis while the leaflets are still green", ids:["dry-basal-rot"]},
+ {part:"frond", text:"Leaflets eaten by large, brightly coloured grasshoppers", ids:["zonocerus"]},
+ {part:"stem", text:"Dry rot at the stem base of palms that have recently come into bearing", ids:["dry-basal-rot","basal-stem-rot"]},
+ {part:"stem", text:"Base of young palms gnawed, often near bush or forest", ids:["cane-rat"]},
+ {part:"stem", text:"Larvae tunnelling into nursery plants or young palms", ids:["temnoschoita"]},
+ {part:"spear", text:"Tunnels (galleries) inside the unopened spear", ids:["spear-borer","temnoschoita"]}
 ];
 const g = {step:0, stage:null, part:null, clue:null};
 const byId = id => DATA.find(d => d.id === id);
@@ -728,6 +831,12 @@ $("#d-share").addEventListener("click", async () => {
   } else {
     window.open(waLink(`${text} ${url}`, ""), "_blank", "noopener");
   }
+});
+$("#d-print").addEventListener("click", () => {
+  const e = byId(openId); if (!e) return;
+  const when = new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
+  $("#print-url").textContent = `Online version: ${SITE_URL}#${e.id} · Printed ${when}` + (WA_NUMBER ? ` · Ask an expert on WhatsApp: +${WA_NUMBER}` : "");
+  window.print();
 });
 if (WA_NUMBER){ $("#ask-general").hidden = false; $("#ask-link").href = waLink(askText("")); }
 

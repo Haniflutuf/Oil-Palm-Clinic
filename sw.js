@@ -1,6 +1,6 @@
 // Oil Palm Clinic offline support.
 // Change VERSION whenever you want every visitor to download a fresh copy of the core files.
-const VERSION = "opc-2026-12-01";
+const VERSION = "opc-2026-12-01b";
 const CORE = ["./", "index.html", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.png"];
 const PHOTOS = "opc-photos";
 
