@@ -1,0 +1,14 @@
+{
+  "name": "Oil Palm Clinic",
+  "short_name": "Oil Palm Clinic",
+  "description": "Field guide to diseases, pests and nutrient disorders of oil palm in West Africa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF2EA",
+  "theme_color": "#2F6B3F",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

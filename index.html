@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oil Palm Clinic — Field guide to oil palm problems</title>
+<meta name="description" content="Field guide to diseases, pests and nutrient disorders of oil palm in West Africa, from the nursery to the mature plantation: symptoms, look-alikes and management.">
+<meta name="theme-color" content="#2F6B3F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oil Palm Clinic">
+<meta property="og:title" content="Oil Palm Clinic: field guide to oil palm problems">
+<meta property="og:description" content="Identify diseases, pests and nutrient disorders of oil palm in West Africa, from the nursery to the mature plantation.">
+<meta property="og:url" content="https://haniflutuf.github.io/Oil-Palm-Clinic/">
+<meta property="og:image" content="https://haniflutuf.github.io/Oil-Palm-Clinic/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oil Palm Clinic: illustration of an oil palm with the site title">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap" rel="stylesheet">
@@ -174,13 +189,26 @@ dialog#lightbox .close{top:auto;bottom:10px;right:12px;background:#17221a;color:
 header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
 .gallery figcaption a{color:inherit}
 .part-label{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+
+/* v0.3: actions, install, offline */
+.act{display:inline-block;font:inherit;font-family:var(--display);font-weight:700;font-size:.92rem;line-height:1.2;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.act[hidden]{display:none}
+.act:hover{border-color:var(--frond)}
+.act.wa{background:#1E7B45;border-color:#1E7B45;color:#fff}
+.act.wa:hover{background:#17663a}
+.d-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:.9rem}
+.top-actions{margin:.8rem 0 0}
+.top-actions:has(> [hidden]:only-child){display:none}
+.offline{margin:.8rem 0 0;padding:.6rem .9rem;border-radius:10px;background:color-mix(in srgb,var(--oil) 12%,transparent);border:1.5px solid var(--oil);font-size:.95rem;max-width:44em}
+.ask-general{font-size:1rem;color:var(--ink)}
+.ask-general .act{margin:0 .2rem}
 </style>
 </head>
 <body>
 <header class="site wrap">
   <h1>Oil Palm Clinic</h1>
   <p>A field guide to diseases, pests and nutrient disorders of oil palm in West Africa, from the nursery to the mature plantation.</p>
-  <p class="draft">Draft version 0.2, December 2026. The content is under expert review.</p>
+  <p class="draft">Draft version 0.3, December 2026. The content is under expert review.</p>
   <div>
     <div class="switch" role="group" aria-label="Show problems for" id="switch">
       <button type="button" data-section="all" aria-pressed="true">All palms</button>
@@ -188,6 +216,8 @@ header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
       <button type="button" data-section="field" aria-pressed="false">Field</button>
     </div>
     <p class="sec-intro" id="sec-intro"></p>
+    <p class="top-actions"><button class="act" id="install" type="button" hidden>Install app</button></p>
+    <p class="offline" id="offline" hidden>You are offline. This is the copy saved on your phone; photos you have not opened before may be missing.</p>
   </div>
 </header>
 
@@ -302,6 +332,10 @@ header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
     <p class="d-agent" id="d-agent"></p>
     <p class="d-tags" id="d-tags"></p>
     <p class="d-status" id="d-status"></p>
+    <div class="d-actions">
+      <button class="act" id="d-share" type="button">Share</button>
+      <a class="act wa" id="d-ask" target="_blank" rel="noopener" hidden>Ask an expert on WhatsApp</a>
+    </div>
     <button class="close" id="d-close" type="button" aria-label="Close">×</button>
   </div>
   <div class="d-body" id="d-body"></div>
@@ -314,6 +348,7 @@ header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
 </dialog>
 
 <footer class="site wrap">
+  <p class="ask-general" id="ask-general" hidden>Problem not listed, or not sure? <a class="act wa" id="ask-link" target="_blank" rel="noopener">Ask an expert on WhatsApp</a> and send clear photos of the affected palm.</p>
   <p>Oil Palm Clinic is an educational field reference, not a substitute for laboratory diagnosis. Confirm with your local extension service or a plant health clinic before treating.</p>
   <p>Use only pesticides registered for oil palm in your country, at label rates, with protective equipment. In Ghana, the Environmental Protection Authority keeps the Register of Pesticides; ask the EPA or MoFA’s Plant Protection and Regulatory Services Directorate which products are currently approved.</p>
 </footer>
@@ -330,6 +365,15 @@ const SECTIONS = {
   field:{label:"field", stages:["immature","mature"], intro:"Palms after field planting: young palms (0–3 years) and mature, bearing palms."}
 };
 const EDIT = new URLSearchParams(location.search).has("edit");
+const CONTACT_INFO = typeof CONTACT !== "undefined" ? CONTACT : {};
+const WA_NUMBER = String(CONTACT_INFO.whatsapp || "").replace(/\D/g, "");
+const SITE_URL = location.origin + location.pathname;
+const waLink = (text, number = WA_NUMBER) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+const askText = name => `Hello, I found the Oil Palm Clinic website.${name ? ` I think my oil palm may have ${name}.` : ""}
+Town/district: 
+Age of the palms: 
+How many palms are affected: 
+I will send photos now.`;
 
 const state = {section:"all", part:null, stage:null, type:null, q:""};
 const $ = s => document.querySelector(s);
@@ -610,7 +654,7 @@ function render(){
   $("#count").textContent = `${list.length} of ${sectionTotal} ${SECTIONS[state.section].label ? SECTIONS[state.section].label + " " : ""}problems`;
   const ol = $("#results");
   if (!list.length){
-    ol.innerHTML = `<li class="empty"><p>Nothing matches these filters.</p><p>Remove a filter or describe the symptom in fewer words.</p></li>`;
+    ol.innerHTML = `<li class="empty"><p>Nothing matches these filters.</p><p>Remove a filter or describe the symptom in fewer words.</p>${WA_NUMBER ? `<p><a class="act wa" target="_blank" rel="noopener" href="${esc(waLink(askText("")))}">Ask an expert on WhatsApp</a></p>` : ""}</li>`;
     return;
   }
   ol.innerHTML = list.map(e => rowHTML(e, qt)).join("");
@@ -629,6 +673,9 @@ function openDetail(id, push){
   $("#d-tags").textContent = `${TYPES[e.type]}; ${e.stage.map(s=>STAGES[s]).join(", ")}; affects ${e.part.map(p=>PARTS[p].toLowerCase()).join(", ")}`;
   const st = e.status || "none";
   const ds = $("#d-status"); ds.textContent = STATUS[st]; ds.className = "d-status s-" + st;
+  const ask = $("#d-ask");
+  ask.hidden = !WA_NUMBER;
+  if (WA_NUMBER) ask.href = waLink(askText(e.name));
   const m = e.manage || {};
   const mg = [["Cultural",m.cultural],["Biological",m.biological],["Chemical",m.chemical]].filter(x=>x[1])
     .map(([k,v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
@@ -672,6 +719,40 @@ $("#detail").addEventListener("close", () => {
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 });
 $("#d-close").addEventListener("click", closeDetail);
+$("#d-share").addEventListener("click", async () => {
+  const e = byId(openId); if (!e) return;
+  const url = SITE_URL + "#" + e.id;
+  const text = `${e.name}: symptoms and management (Oil Palm Clinic)`;
+  if (navigator.share){
+    try { await navigator.share({title:e.name, text, url}); } catch (err) {}
+  } else {
+    window.open(waLink(`${text} ${url}`, ""), "_blank", "noopener");
+  }
+});
+if (WA_NUMBER){ $("#ask-general").hidden = false; $("#ask-link").href = waLink(askText("")); }
+
+/* ---------- Offline and install ---------- */
+const showOffline = () => { $("#offline").hidden = navigator.onLine; };
+window.addEventListener("online", showOffline);
+window.addEventListener("offline", showOffline);
+showOffline();
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); installPrompt = ev; $("#install").hidden = false; });
+window.addEventListener("appinstalled", () => { $("#install").hidden = true; installPrompt = null; });
+$("#install").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice.catch(() => {});
+  installPrompt = null; $("#install").hidden = true;
+});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
+  navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(reg => {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData || !reg.active) return;
+    const urls = DATA.flatMap(e => (e.images || []).map(im => new URL(im.src, location.href).href));
+    reg.active.postMessage({type:"save-photos", urls});
+  }).catch(() => {});
+}
 $("#detail").addEventListener("click", e => { if (e.target.id === "detail") closeDetail(); });
 
 window.addEventListener("hashchange", () => {

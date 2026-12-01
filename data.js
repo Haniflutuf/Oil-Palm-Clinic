@@ -9,6 +9,11 @@
 //   images    optional list of {src, caption, credit, license, link}; src can be
 //             a file in img/ or a web address. If left out, the site
 //             shows img/<id>-1.jpg, img/<id>-2.jpg and img/<id>-3.jpg when they exist.
+// Contact for the "Ask an expert on WhatsApp" buttons.
+// Put the WhatsApp number with country code and no + or spaces, e.g. "233241234567".
+// Leave it as "" to hide the buttons.
+const CONTACT = { whatsapp: "+233242123836" };
+
 const DATA = [
 {id:"fusarium-wilt", name:"Fusarium wilt", agent:"Fusarium oxysporum f. sp. elaeidis", sci:true, type:"disease", stage:["immature","mature"], part:["frond","stem"],
  symptoms:["Fronds wilt, then dry out; they finally break and hang down around the trunk","Acute form: the palm dies within a few weeks","Chronic form: the palm can live for months or years but becomes progressively stunted, with very short new fronds","Brown discoloration of the vascular strands when the stem is cut across or cored, in adult palms and seedlings","Affected palms tend to occur in patches rather than scattered at random"],

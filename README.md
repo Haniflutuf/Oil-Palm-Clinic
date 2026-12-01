@@ -7,6 +7,19 @@ Live site: https://haniflutuf.github.io/Oil-Palm-Clinic/
 - `index.html` – the page and its logic
 - `data.js` – all entries; edit this to add or correct problems
 - `img/` – field photos
+- `sw.js` – offline support (saves the site on the visitor's phone)
+- `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.png` – lets visitors install the site as an app
+- `og.jpg` – the preview picture shown when the link is shared on WhatsApp or social media
+
+## Ask an expert on WhatsApp
+At the top of `data.js`, put the WhatsApp number with country code and no + or spaces:
+`const CONTACT = { whatsapp: "233241234567" };`
+The buttons appear on every problem, in the footer and when a search finds nothing. Leave it as `""` to hide them.
+
+## Offline use and installing
+Visitors who open the site once can use it later without a network signal, including photos from entries listed in `data.js`.
+On Android, Chrome shows an "Install app" button; on iPhone, use Share > Add to Home Screen.
+Updates to `index.html` and `data.js` reach visitors automatically the next time they are online.
 
 ## Nursery and Field
 The switch at the top shows all problems, only nursery problems (seedling diagram), or only field problems.
