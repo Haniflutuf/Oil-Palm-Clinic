@@ -172,6 +172,7 @@ dialog#lightbox .close{top:auto;bottom:10px;right:12px;background:#17221a;color:
 
 /* v0.2: keep side margins on phones */
 header.site,main.clinic,footer.site{padding-left:20px;padding-right:20px}
+.gallery figcaption a{color:inherit}
 </style>
 </head>
 <body>
@@ -662,8 +663,10 @@ function openDetail(id, push){
       return;
     }
     gal.innerHTML = found.map(im => {
-      const cap = (im.caption || "") + (im.credit ? ` Photo: ${im.credit}.` : "");
-      return `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || im.caption || e.name)}" data-cap="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+      const who = [im.credit, im.license].filter(Boolean).join(", ");
+      const cap = (im.caption || "") + (who ? ` Photo: ${who}.` : "");
+      const credit = who ? ` Photo: ${im.link ? `<a href="${esc(im.link)}" target="_blank" rel="noopener">${esc(who)}</a>` : esc(who)}.` : "";
+      return `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || im.caption || e.name)}" data-cap="${esc(cap)}" loading="lazy"><figcaption>${esc(im.caption || "")}${credit}</figcaption></figure>`;
     }).join("");
     gal.querySelectorAll("img").forEach(img => img.addEventListener("click", () => openLightbox(img.src, img.dataset.cap)));
   });

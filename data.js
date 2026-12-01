@@ -6,7 +6,8 @@
 //   sci       true if the agent is a scientific name (shown in italics)
 //   status    "checked" | "partial"; leave out if not yet checked
 //   sources   list of full references
-//   images    optional list of {src, caption, credit}. If left out, the site
+//   images    optional list of {src, caption, credit, license, link}; src can be
+//             a file in img/ or a web address. If left out, the site
 //             shows img/<id>-1.jpg, img/<id>-2.jpg and img/<id>-3.jpg when they exist.
 const DATA = [
 {id:"fusarium-wilt", name:"Fusarium wilt", agent:"Fusarium oxysporum f. sp. elaeidis", sci:true, type:"disease", stage:["immature","mature"], part:["frond","stem"],
@@ -23,6 +24,8 @@ const DATA = [
  favour:"Infected stems, roots and stumps buried or left in the field at replanting; new palms planted close to old infected planting points.",
  manage:{cultural:"At replanting, remove and destroy infected stems, roots and boles rather than burying them. Collect and destroy fruiting bodies. Remove and destroy diseased palms. No method yet cures infected palms, because symptoms appear late.",biological:"Trichoderma is the most studied biocontrol agent, but proven field results are still limited."},
  note:"Young palms with symptoms usually die within 1–2 years and mature palms within 3–5 years. No fully resistant planting material has been reported.",
+ images:[
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/2014-01-29_Ganoderma_boninense_Pat_401202.jpg/960px-2014-01-29_Ganoderma_boninense_Pat_401202.jpg", caption:"Ganoderma boninense brackets on the base of a palm stem.", credit:"Lanzz, via Mushroom Observer", license:"CC BY-SA 3.0", link:"https://commons.wikimedia.org/wiki/File:2014-01-29_Ganoderma_boninense_Pat_401202.jpg"}],
  status:"checked",
  sources:["Siddiqui, Y. et al. (2021). Current strategies and perspectives in detection and control of basal stem rot of oil palm. Saudi Journal of Biological Sciences 28(5): 2840–2849.","Bharudin, I. et al. (2022). Review update on the life cycle, plant–microbe interaction, genomics, detection and control strategies of Ganoderma boninense. Biology 11(2): 251.","Ganoderma boninense: general characteristics of pathogenicity and methods of control (2023). Frontiers in Plant Science, doi:10.3389/fpls.2023.1156869.","Supramani, S. et al. (2022). Basal stem rot of oil palm incited by Ganoderma species: a review. European Journal of Plant Pathology."]},
 {id:"spear-rot", name:"Spear rot / bud rot", agent:"Several causes; Phytophthora palmivora causes lethal bud rot in the Americas", sci:false, type:"disease", stage:["immature","mature"], part:["spear"],
@@ -55,6 +58,8 @@ const DATA = [
  look:["Cercospora leaf spot","Curvularia leaf spot","Transplant shock or sun scorch"],
  favour:"Keeping a nursery on the same site for many years; high nitrogen with low potassium; too much or too little water, especially in substrates that hold little moisture; transplant damage.",
  manage:{cultural:"Move the nursery site periodically. Correct nutrient imbalances. Keep watering even. Cut heavily damaged foliage and take it out of the nursery.",chemical:"Weekly protectant sprays (e.g. mancozeb) mixed with a systemic fungicide are used in some regions; check which products are registered in Ghana."},
+ images:[
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Oil_Palm_Botryodiplodia_%2836329895720%29.jpg/960px-Oil_Palm_Botryodiplodia_%2836329895720%29.jpg", caption:"Leaflet spots on oil palm associated with Botryodiplodia.", credit:"Kishi Kunihei, JIRCAS Photo Archive", license:"CC BY 2.0", link:"https://commons.wikimedia.org/wiki/File:Oil_Palm_Botryodiplodia_(36329895720).jpg"}],
  status:"partial",
  sources:["ASD Costa Rica (2021). Establishment and management of oil palm nurseries. Nursery manual.","Turner, P.D. (1981). Oil Palm Diseases and Disorders. Oxford University Press (as cited in Sanpapao, PSU, 2016)."]},
 {id:"curvularia-leaf-spot", name:"Curvularia leaf spot", agent:"Curvularia spp.", sci:true, type:"disease", stage:["nursery"], part:["frond"],
@@ -63,6 +68,8 @@ const DATA = [
  favour:"Long periods of high rainfall; high nitrogen with low potassium; water stress; grassy weeds in and around the nursery.",
  manage:{cultural:"Correct nutrient imbalances and avoid water stress. Remove grassy weeds around the nursery. Cut and remove affected tissue from the nursery as soon as the disease appears.",chemical:"Mancozeb, propiconazole and tebuconazole have suppressed the disease in trials; check which products are registered in Ghana."},
  note:"Most important in Southeast Asian nurseries; in Africa, anthracnose fungi are reported more often.",
+ images:[
+  {src:"https://upload.wikimedia.org/wikipedia/commons/0/04/Leaf_spot_on_oil_palm_from_which_Curvularia_oryzae_was_isolated.jpg", caption:"Leaf spots on oil palm from which Curvularia oryzae was isolated (Thailand).", credit:"Srisurang Likhitekaraj, Department of Agriculture, Thailand, via PaDIL", license:"CC BY 3.0 AU", link:"https://commons.wikimedia.org/wiki/File:Leaf_spot_on_oil_palm_from_which_Curvularia_oryzae_was_isolated.jpg"}],
  status:"checked",
  sources:["First identification of Curvularia xishuangbannaensis as a causal agent of leaf spot in oil palm nurseries and evaluation of fungicidal efficacy. Journal of Horticultural Sciences (IIHR).","ASD Costa Rica (2021). Establishment and management of oil palm nurseries. Nursery manual.","Wibowo, C.S. et al. (2024). Molecular basis of resistance to leaf spot disease in oil palm. Frontiers in Plant Science 15: 1458346."]},
 {id:"blast", name:"Blast", agent:"Pythium splendens with Rhizoctonia lamellifera", sci:false, type:"disease", stage:["nursery"], part:["root","frond"],
@@ -78,6 +85,8 @@ const DATA = [
  look:["Spear rot","Rhinoceros beetle damage"],
  favour:"Wounds, rotting tissue (often after rhinoceros beetle attack), palm wine tapping, felled palms left in the field.",
  manage:{cultural:"Avoid wounding palms. Remove and destroy dead and felled palms.",biological:"Bucket traps baited with the weevil aggregation pheromone plus pineapple or freshly cut palm trunk pieces; traps without pheromone caught nothing in Nigerian trials."},
+ images:[
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Curculionidae_-_Rhynchophorus_phoenicis.jpg/960px-Curculionidae_-_Rhynchophorus_phoenicis.jpg", caption:"Adult African palm weevil (museum specimen, Museo Civico di Storia Naturale di Milano).", credit:"Hectonichus", license:"CC BY-SA 3.0", link:"https://commons.wikimedia.org/wiki/File:Curculionidae_-_Rhynchophorus_phoenicis.jpg"}],
  status:"partial",
  sources:["Aneni, T.I. et al. (2015). Integrated pest management of Oryctes monoceros, Rhynchophorus phoenicis and Latoia viridissima in Okomu Oil Palm Plantation, Nigeria. Journal of Agriculture and Crops 1(2): 15–25."]},
 {id:"rhinoceros-beetle", name:"Rhinoceros beetle", agent:"Oryctes spp., mainly O. monoceros in West Africa", sci:true, type:"pest", stage:["immature","mature"], part:["spear","frond"],
@@ -85,6 +94,9 @@ const DATA = [
  look:["Mechanical damage","Rat damage"],
  favour:"Breeding sites in rotting trunks, empty fruit bunch heaps and compost.",
  manage:{cultural:"Destroy breeding sites; chip or shred old trunks at replanting and cover them with a legume cover crop.",biological:"Ground-level tube traps baited with synthetic pheromone and decaying palm material (empty fruit bunches or palm wood); routine trapping cut damage to near zero in an Ivorian trial. Metarhizium fungus applied to breeding sites."},
+ images:[
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Oryctes_monoceros_female.jpg/960px-Oryctes_monoceros_female.jpg", caption:"Adult female Oryctes monoceros, Republic of the Congo.", credit:"Tony King, via iNaturalist", license:"CC BY 4.0", link:"https://commons.wikimedia.org/wiki/File:Oryctes_monoceros_female.jpg"},
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Oryctes_rhinoceros_damage_Hawaii.jpg/960px-Oryctes_rhinoceros_damage_Hawaii.jpg", caption:"Wedge-shaped cuts in the fronds of a coconut palm attacked by the related O. rhinoceros (Hawaii); damage on oil palm looks the same.", credit:"Scot Nelson", license:"CC0", link:"https://commons.wikimedia.org/wiki/File:Oryctes_rhinoceros_damage_Hawaii.jpg"}],
  status:"partial",
  sources:["Allou, K. et al. (2006). Oryctes monoceros trapping with synthetic pheromone and palm material in Ivory Coast. Journal of Chemical Ecology 32(8): 1743–1754.","Aneni, T.I. et al. (2015). Journal of Agriculture and Crops 1(2): 15–25."]},
 {id:"leaf-miner", name:"Oil palm leaf miner", agent:"Coelaenomenodera lameensis", sci:true, type:"pest", stage:["mature"], part:["frond"],
@@ -93,6 +105,10 @@ const DATA = [
  favour:"Old fronds left on the palm between prunings; broad-spectrum insecticides that kill natural enemies.",
  manage:{cultural:"Progressive pruning (pruning at each harvest round) greatly reduced leaf miner levels at a Ghanaian estate. Monitor fronds regularly.",biological:"Weaver ants (Oecophylla longinoda) on palms reduce leaf miner populations. Several insect-killing fungi, including Metarhizium, occur naturally on leaf miners in Ghana.",chemical:"Insecticide sprays and trunk injection have been used during outbreaks; use only EPA-registered products as advised by CSIR-OPRI."},
  note:"The most destructive oil palm pest in Ghana and across West Africa.",
+ images:[
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Palmier_%C3%A0_huile_-_Hispidae_mineur%2C_Coelaenomenodera_%28Zone_guin%C3%A9enne%29_-_Cachan_-_btv1b101222826_%283_of_7%29.jpg/960px-Palmier_%C3%A0_huile_-_Hispidae_mineur%2C_Coelaenomenodera_%28Zone_guin%C3%A9enne%29_-_Cachan_-_btv1b101222826_%283_of_7%29.jpg", caption:"Oil palm leaflets with pale leaf miner galleries, Guinean zone of West Africa (historical photograph).", credit:"Pierre Cachan, Bibliothèque nationale de France", license:"Public domain", link:"https://commons.wikimedia.org/wiki/File:Palmier_%C3%A0_huile_-_Hispidae_mineur,_Coelaenomenodera_(Zone_guin%C3%A9enne)_-_Cachan_-_btv1b101222826_(3_of_7).jpg"},
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Palmier_%C3%A0_huile_-_Hispidae_mineur%2C_Coelaenomenodera_%28Zone_guin%C3%A9enne%29_-_Cachan_-_btv1b101222826_%284_of_7%29.jpg/960px-Palmier_%C3%A0_huile_-_Hispidae_mineur%2C_Coelaenomenodera_%28Zone_guin%C3%A9enne%29_-_Cachan_-_btv1b101222826_%284_of_7%29.jpg", caption:"Close-up of a leaf miner blotch on an oil palm leaflet (historical photograph).", credit:"Pierre Cachan, Bibliothèque nationale de France", license:"Public domain", link:"https://commons.wikimedia.org/wiki/File:Palmier_%C3%A0_huile_-_Hispidae_mineur,_Coelaenomenodera_(Zone_guin%C3%A9enne)_-_Cachan_-_btv1b101222826_(4_of_7).jpg"},
+  {src:"https://upload.wikimedia.org/wikipedia/commons/3/3b/Coelaenomenodera_lameensis.jpg", caption:"Adult Coelaenomenodera lameensis (specimen).", credit:"USDA", license:"Public domain", link:"https://commons.wikimedia.org/wiki/File:Coelaenomenodera_lameensis.jpg"}],
  status:"checked",
  sources:["Tano, D.K.C., Seri-Kouassi, B.P. & Aboua, L.R.N. (2013). Journal of Animal & Plant Sciences 17(2).","Kouassi et al. (2019). Impact of red ants Oecophylla longinoda on population dynamics of Coelaenomenodera lameensis. Journal of Animal & Plant Sciences 41(3).","Boafo et al. (2014). Indigenous fungal entomopathogens associated with the oil palm leaf miner in Ghana. Journal of Applied Biosciences 83: 7615–7625.","Impact of progressive pruning on leaf miner incidence and yield of oil palm, Benso Oil Palm Plantation, Ghana (2023). American Journal of Plant Sciences 14: 377–389."]},
 {id:"defoliating-caterpillars", name:"Nettle caterpillars and bagworms", agent:"Latoia (Parasa) viridissima and Casphalia extranea (nettle caterpillars); Psychidae (bagworms)", sci:false, type:"pest", stage:["immature","mature"], part:["frond"],
@@ -101,6 +117,8 @@ const DATA = [
  favour:"Nettle caterpillars breed continuously, with about four generations a year, and outbreaks recur periodically on plantations.",
  manage:{biological:"Natural virus diseases often collapse outbreaks. In Ivorian trials, sprayed virus suspensions killed about 90% of larvae within two weeks, though no commercial product is available. Avoid broad-spectrum sprays that kill natural enemies.",chemical:"Selective insecticides during outbreaks only; check which are registered in Ghana."},
  note:"L. viridissima is the defoliator seen most often on Ivorian plantations. The bagworm details are not yet checked for West Africa.",
+ images:[
+  {src:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Metisa_plana_-_eggs%2C_larva%2C_pupa_and_adults.png/960px-Metisa_plana_-_eggs%2C_larva%2C_pupa_and_adults.png", caption:"Life stages of the bagworm Metisa plana, a Southeast Asian oil palm pest, showing the case the larva builds.", credit:"Rahmat, N.L. et al.", license:"CC BY 4.0", link:"https://commons.wikimedia.org/wiki/File:Metisa_plana_-_eggs,_larva,_pupa_and_adults.png"}],
  status:"partial",
  sources:["Fédière, G. et al. (1990). Biological control of oil palm pest Latoia viridissima in Ivory Coast by a new Picornavirus. Entomophaga 35: 347–354.","Igbinosa, I.B. On the ecology of the nettle caterpillar, Latoia (= Parasa) viridissima. Insect Science and its Application 6(5).","Aneni, T.I. et al. (2015). Journal of Agriculture and Crops 1(2): 15–25."]},
 {id:"rats", name:"Rats", agent:"Rattus spp. and other rodents", sci:false, type:"pest", stage:["immature","mature"], part:["bunch","stem","spear"],
